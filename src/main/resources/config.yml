@@ -1,0 +1,54 @@
+# SmpRules configuration.
+#
+# Item limitations (banned items, craft limits like the one-Mace rule) are NOT
+# in this file — they live in items.yml and are managed live from the console
+# with /smprules (run "/smprules help"). Dimension open/close lives in
+# dimensions.yml, managed with /dimension.
+#
+# After editing this file, run "/smprules reload" or restart the server.
+
+crystals:
+  # false = End Crystals deal NO damage to players (disables crystal PvP).
+  # The explosion still happens; only player damage is removed. End Crystals are
+  # also banned outright in items.yml, so this is mainly a safety net for any
+  # that already exist or get spawned by an admin.
+  damage-players: false
+
+respawn-anchors:
+  # false = Respawn Anchors (and beds) deal NO damage to players. Minecraft
+  # treats both as the same "bad respawn point" / [Intentional Game Design]
+  # explosion. Respawn Anchors are also banned outright in items.yml.
+  damage-players: false
+
+combat:
+  # Seconds a player stays "in combat" after a PvP hit (dealt or taken).
+  tag-seconds: 15
+  # Kill players who disconnect while in combat, so they drop their gear.
+  punish-combat-log: true
+  # Stop players from gliding with an elytra while in combat.
+  no-elytra-in-combat: true
+  # Block Mace hits that were set up with an elytra ("elytra-macing").
+  no-elytra-mace: true
+  # How long after gliding (ms) a Mace hit still counts as elytra-macing.
+  elytra-mace-grace-ms: 2000
+
+world-border:
+  enabled: true
+  # Border size in blocks (full width). 3000 = 1500 blocks from the centre.
+  # The Nether border is automatically set to 1/8 of this to match coordinates.
+  size: 3000
+  center-x: 0
+  center-z: 0
+
+locator-bar:
+  # When true, the locator bar is hidden for everyone EXCEPT whoever is carrying
+  # the Mace. That player shows up on every other player's locator bar from
+  # anywhere on the map (a visible target). If the Mace is in a chest and nobody
+  # is carrying it, the locator bar is empty for everyone.
+  # Set false to leave the vanilla locator bar fully enabled for all players.
+  mace-holder-visible: true
+  # How far (in blocks) the Mace holder is broadcast / others can see them.
+  # The world border is 3000, so 10000 covers the whole map with room to spare.
+  range: 10000.0
+  # How often (in ticks) to re-check who is holding the Mace. 20 ticks = 1 second.
+  check-interval-ticks: 20

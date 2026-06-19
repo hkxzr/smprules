@@ -1,0 +1,28 @@
+name: SmpRules
+version: '${version}'
+main: me.hkxzr.smprules.SmpRulesPlugin
+api-version: '26.1.2'
+description: Custom rules for my SMP.
+author: hkxzr
+
+commands:
+  smprules:
+    description: Manage item limitations (banned / limited items).
+    usage: "/smprules <list|info|ban|limit|allow|reset|reload>"
+    permission: smprules.admin
+  dimension:
+    description: Open or close the Nether and End.
+    usage: "/dimension <open|close|status> [nether|end]"
+    aliases: [dim]
+    permission: smprules.dimensions
+
+permissions:
+  smprules.admin:
+    description: Use /smprules to manage item limitations.
+    default: op
+  smprules.dimensions:
+    description: Use /dimension to open and close dimensions.
+    default: op
+  smprules.items.bypass:
+    description: Ignore item limitations (craft/place/use banned or limited items).
+    default: false
